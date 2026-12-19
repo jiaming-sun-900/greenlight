@@ -12,7 +12,7 @@ import { MAX_JOB_DESCRIPTION_CHARS } from "../hooks/useScreening.js";
 // 70 characters a line gets hard to track back from. Applied to the text content
 // of each panel, never to the panel or its header row. Left aligned rather than
 // centered, so content stays flush with the panel header above it.
-const MEASURE = "w-full max-w-[70ch]";
+const MEASURE = "w-[calc(100%-5px)] max-w-[70ch]";
 
 // A textarea cannot hold its text to a measure narrower than its own box: the
 // scrollbar rides the element's right edge, so capping the element's width
@@ -22,9 +22,9 @@ const MEASURE = "w-full max-w-[70ch]";
 const MEASURE_PADDING = "pr-[max(1.25rem,calc(100%-70ch-1.25rem))]";
 
 const PANEL =
-  "flex min-h-0 flex-col rounded-2xl border-2 border-border bg-surface shadow-sm";
+  "flex min-h-0 flex-col rounded-[18px] border border-border bg-surface";
 const PANEL_HEADER =
-  "flex shrink-0 items-center justify-between gap-3 border-b-2 border-border-soft px-5 py-3";
+  "flex shrink-0 items-center justify-between gap-3 border-b border-border-soft px-5 py-3";
 
 export default function Screener({ nav, screening, onAddToTracker }) {
   const {
@@ -74,7 +74,7 @@ export default function Screener({ nav, screening, onAddToTracker }) {
           </div>
           {/* The ring lives on the wrapper: the textarea is borderless and fills
               the panel, so its own outline would trace the panel edge. */}
-          <div className="flex min-h-0 flex-1 rounded-b-2xl bg-surface ring-inset focus-within:ring-2 focus-within:ring-focus/50">
+          <div className="flex min-h-0 flex-1 rounded-b-[18px] bg-surface">
             <textarea
               value={jobDescription}
               onChange={(e) => setJobDescription(e.target.value)}
@@ -129,7 +129,7 @@ export default function Screener({ nav, screening, onAddToTracker }) {
           <button
             type="button"
             onClick={cancel}
-            className="btn-block focus-ring rounded-full border-2 border-border bg-surface px-8 text-ink transition-colors hover:bg-hover"
+            className="btn-block focus-ring border border-border bg-surface px-8 text-ink transition-colors hover:bg-hover"
           >
             Cancel
           </button>
@@ -137,7 +137,7 @@ export default function Screener({ nav, screening, onAddToTracker }) {
           <button
             type="button"
             onClick={analyze}
-            className="btn-accent btn-pill focus-ring text-on-accent"
+            className="btn-accent btn-pill focus-ring"
             disabled={jobDescription.trim().length === 0 || overLimit}
           >
             Analyze
@@ -194,11 +194,11 @@ function ResultView({ draft, onChange, onAdd, error, onDismissError }) {
         </div>
       </div>
 
-      <div className="shrink-0 border-t-2 border-border-soft px-5 py-4">
+      <div className="shrink-0 border-t border-border-soft px-5 py-4">
         <button
           type="button"
           onClick={onAdd}
-          className={"btn-accent btn-block focus-ring block text-on-accent " + MEASURE}
+          className={"btn-accent btn-block focus-ring block " + MEASURE}
         >
           Add to Tracker →
         </button>

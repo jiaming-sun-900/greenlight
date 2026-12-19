@@ -25,11 +25,11 @@ function Column({ column, cards, onOpenCard, highlightId }) {
       ref={setNodeRef}
       aria-label={column.label}
       className={
-        "flex min-h-[22rem] min-w-56 flex-1 flex-col rounded-2xl border-2 bg-surface shadow-sm transition-colors md:min-h-0 " +
+        "flex min-h-[22rem] min-w-56 flex-1 flex-col rounded-[18px] border bg-surface transition-colors md:min-h-0 " +
         (isOver ? "border-accent/40" : "border-border")
       }
     >
-      <header className="shrink-0 border-b-2 border-border-soft px-5 py-3">
+      <header className="shrink-0 border-b border-border-soft px-5 py-3">
         <div className="flex items-baseline justify-between gap-2">
           <h2 className="text-title font-semibold text-ink">{column.label}</h2>
           <span className="text-micro tabular-nums text-muted">
@@ -86,7 +86,7 @@ function EmptyBoard({ onNavigateToScreener }) {
       <button
         type="button"
         onClick={onNavigateToScreener}
-        className="btn-accent btn-pill focus-ring mt-2 text-on-accent"
+        className="btn-accent btn-pill focus-ring mt-2"
       >
         Screen a job posting
       </button>
@@ -260,7 +260,7 @@ export default function Tracker({
               {draggingCard ? (
                 <CardFace
                   card={draggingCard}
-                  className="rotate-1 shadow-lg"
+                  className="rotate-1 shadow-[5px_5px_0_var(--color-text)]"
                   style={draggingWidth ? { width: draggingWidth } : undefined}
                 />
               ) : null}

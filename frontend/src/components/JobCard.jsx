@@ -17,7 +17,7 @@ const VERDICT_DOT = {
 };
 
 const BASE =
-  "rounded-xl border-2 border-l-4 border-border bg-surface p-3 shadow-sm";
+  "rounded-xl border border-l-4 border-border bg-surface p-3";
 
 /**
  * Card front face with no drag wiring, so the drag overlay can reuse it without
@@ -110,7 +110,7 @@ export default function JobCard({ card, onOpen, highlighted = false }) {
         }
       }}
       className={
-        "focus-ring cursor-grab touch-manipulation transition-shadow hover:shadow-md active:cursor-grabbing" +
+        "focus-ring cursor-grab touch-manipulation transition-shadow hover:shadow-[3px_3px_0_var(--color-border)] active:cursor-grabbing" +
         (isDragging ? " opacity-40" : "") +
         (highlighted ? " ring-2 ring-accent/50" : "")
       }

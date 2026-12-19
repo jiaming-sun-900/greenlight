@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useState } from "react";
 
-const STORAGE_KEY = "greenlight_theme";
+// Shared by every one of jiaming-sun-900's sites, so a reader's choice follows
+// them from one to the next. The old Greenlight-only key is still read once.
+const STORAGE_KEY = "theme";
+const LEGACY_KEY = "greenlight_theme";
 
 // Must match --theme-fade in index.css: the class comes off once the fade it
 // enables has finished.
 const FADE_MS = 500;
 
 // Must match --color-bg in index.css for each theme.
-const CHROME_COLOR = { light: "#f0eee6", dark: "#171615" };
+const CHROME_COLOR = { light: "#f0eee6", dark: "#1f1e1d" };
 
 /**
  * Theme state: "light", "dark", or "system".
@@ -22,7 +25,9 @@ const CHROME_COLOR = { light: "#f0eee6", dark: "#171615" };
  */
 function readStored() {
   try {
-    const stored = window.localStorage.getItem(STORAGE_KEY);
+    const stored =
+      window.localStorage.getItem(STORAGE_KEY) ??
+      window.localStorage.getItem(LEGACY_KEY);
     return stored === "light" || stored === "dark" ? stored : "system";
   } catch {
     return "system";

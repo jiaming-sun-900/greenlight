@@ -131,7 +131,7 @@ function RecruiterAsk() {
   }
 
   return (
-    <div className="mt-4 rounded-lg border-2 border-border-soft bg-sunken px-3.5 py-3">
+    <div className="mt-4 rounded-lg border border-border-soft bg-sunken px-3.5 py-3">
       <div className="flex items-baseline justify-between gap-3">
         <h3 className="text-body font-medium text-ink">Ask before you invest</h3>
         <button
@@ -171,9 +171,9 @@ export default function VerdictModal({ verdict, reasons, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label="Why this verdict?"
-        className="flex max-h-full w-full max-w-md flex-col rounded-2xl bg-surface shadow-xl focus:outline-none"
+        className="flex max-h-full w-full max-w-md flex-col rounded-[18px] border-2 border-text bg-surface shadow-[6px_6px_0_var(--color-text)] focus:outline-none"
       >
-        <div className="flex shrink-0 items-center justify-between border-b-2 border-border-soft px-5 py-4">
+        <div className="flex shrink-0 items-center justify-between border-b border-border-soft px-5 py-4">
           <h2 className="text-title font-semibold text-ink">Why this verdict?</h2>
           <button
             type="button"
@@ -200,7 +200,7 @@ export default function VerdictModal({ verdict, reasons, onClose }) {
               {list.map((reason, idx) => (
                 <li
                   key={idx}
-                  className="rounded-lg border-2 border-border-soft bg-sunken px-3.5 py-3"
+                  className="rounded-lg border border-border-soft bg-sunken px-3.5 py-3"
                 >
                   <div className="text-body font-medium text-ink">
                     {labelForTag(reason.tag)}
@@ -242,11 +242,11 @@ export default function VerdictModal({ verdict, reasons, onClose }) {
           </p>
         </div>
 
-        <div className="shrink-0 border-t-2 border-border-soft px-5 py-4">
+        <div className="shrink-0 border-t border-border-soft px-5 py-4">
           <button
             type="button"
             onClick={onClose}
-            className="btn-accent btn-block focus-ring w-full text-on-accent"
+            className="btn-accent btn-block focus-ring w-full"
           >
             Close
           </button>

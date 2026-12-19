@@ -29,7 +29,7 @@ export default function ViewShell({ title, subtitle, nav, children }) {
           blurred backing span the page gutters. */}
       <header
         className={
-          "sticky top-0 z-20 mb-5 shrink-0 bg-bg/95 pb-4 pt-6 backdrop-blur " +
+          "sticky top-0 z-20 mb-5 shrink-0 bg-bg pb-4 pt-6 " +
           BLEED
         }
       >

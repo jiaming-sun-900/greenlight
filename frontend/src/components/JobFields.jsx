@@ -15,8 +15,8 @@ const LABEL = "block mb-1 px-2 text-label font-medium uppercase tracking-wide te
 const CONTROL_BASE =
   "w-full rounded-lg border border-transparent bg-transparent px-2 py-1.5 " +
   "transition-colors placeholder:text-muted hover:border-border " +
-  "hover:bg-hover focus:border-accent focus:bg-surface focus:outline-none " +
-  "focus:ring-2 focus:ring-accent/20";
+  "hover:bg-hover focus:border-text focus:bg-surface focus:outline-none " +
+  "";
 
 const CONTROL = CONTROL_BASE + " text-body text-ink";
 

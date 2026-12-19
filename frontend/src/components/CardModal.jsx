@@ -40,9 +40,9 @@ export default function CardModal({ card, onChange, onMove, onDelete, onClose })
         role="dialog"
         aria-modal="true"
         aria-label={card.position_title || "Job details"}
-        className="flex max-h-full w-full max-w-lg flex-col rounded-2xl bg-surface shadow-xl focus:outline-none"
+        className="flex max-h-full w-full max-w-lg flex-col rounded-[18px] border-2 border-text bg-surface shadow-[6px_6px_0_var(--color-text)] focus:outline-none"
       >
-        <div className="flex shrink-0 items-start justify-between gap-3 border-b-2 border-border-soft px-5 py-4">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-border-soft px-5 py-4">
           {/* Title and company are the modal's heading, so they are edited here
               rather than in the field list below. The negative margin pulls the
               inputs' own padding back so they align with the badge underneath. */}
@@ -102,7 +102,7 @@ export default function CardModal({ card, onChange, onMove, onDelete, onClose })
               id={stageId}
               value={card.column}
               onChange={(event) => onMove(event.target.value)}
-              className="mt-1 w-full rounded-lg border border-border bg-surface px-2 py-1.5 text-body text-ink focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+              className="mt-1 w-full rounded-lg border border-border bg-surface px-2 py-1.5 text-body text-ink focus:border-text focus:outline-none"
             >
               {COLUMNS.map((column) => (
                 <option key={column.id} value={column.id}>
@@ -122,7 +122,7 @@ export default function CardModal({ card, onChange, onMove, onDelete, onClose })
 
         {/* Both states use the same button height, so the footer does not
             change size at the moment the user is asked to confirm a delete. */}
-        <div className="shrink-0 border-t-2 border-border-soft px-5 py-4">
+        <div className="shrink-0 border-t border-border-soft px-5 py-4">
           {confirmingDelete ? (
             <div className="flex items-center gap-2">
               <p className="flex-1 text-body text-ink">
@@ -138,7 +138,7 @@ export default function CardModal({ card, onChange, onMove, onDelete, onClose })
               <button
                 type="button"
                 onClick={onDelete}
-                className="btn-block focus-ring bg-danger-fill text-white transition-colors hover:bg-danger-fill-hover"
+                className="btn-block focus-ring bg-danger-fill text-[#f0eee6] transition-colors hover:bg-danger-fill-hover"
               >
                 Delete
               </button>
@@ -155,7 +155,7 @@ export default function CardModal({ card, onChange, onMove, onDelete, onClose })
               <button
                 type="button"
                 onClick={onClose}
-                className="btn-accent btn-block focus-ring flex-1 text-on-accent"
+                className="btn-accent btn-block focus-ring flex-1"
               >
                 Close
               </button>

@@ -3,6 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&display=swap" rel="stylesheet" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!-- One tag, no media query: the visitor can choose a theme the operating
          system disagrees with, and the address bar should follow the page they
@@ -10,6 +14,15 @@
          src/hooks/useTheme.js. -->
     <meta name="theme-color" content="#f0eee6" />
     <title>Greenlight</title>
+    <meta name="description" content="Paste a job posting and see what it says about sponsoring international students on F-1 visas, then track your applications." />
+    <meta property="og:title" content="Greenlight" />
+    <meta property="og:description" content="Paste a job posting and see what it says about sponsoring international students on F-1 visas, then track your applications." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://greenlight-f1.vercel.app/" />
+    <meta property="og:image" content="https://greenlight-f1.vercel.app/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script>
       // Runs before first paint so a dark-mode user never sees a white flash on
       // the way to their theme. React cannot do this: by the time it mounts the
@@ -17,14 +30,14 @@
       // owns the same storage key.
       (function () {
         try {
-          var stored = localStorage.getItem("greenlight_theme");
+          var stored = localStorage.getItem("theme") || localStorage.getItem("greenlight_theme");
           var dark =
             stored === "dark" ||
             (stored !== "light" &&
               window.matchMedia("(prefers-color-scheme: dark)").matches);
           if (dark) document.documentElement.classList.add("dark");
           var chrome = document.querySelector('meta[name="theme-color"]');
-          if (chrome) chrome.content = dark ? "#171615" : "#f0eee6";
+          if (chrome) chrome.content = dark ? "#1f1e1d" : "#f0eee6";
         } catch (e) {
           // Storage blocked: fall through to the light default.
         }

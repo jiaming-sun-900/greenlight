@@ -23,7 +23,7 @@ export default function ViewToggle({ activeTab, onTabChange, trackedCount = 0 })
     // lets the pill travel by a plain 100% translate.
     <nav
       aria-label="View"
-      className="group relative grid shrink-0 grid-cols-2 justify-items-center toggle-track rounded-full border-2 border-border p-1"
+      className="group relative grid shrink-0 grid-cols-2 justify-items-center toggle-track rounded-full border border-border p-1"
     >
       <span
         aria-hidden

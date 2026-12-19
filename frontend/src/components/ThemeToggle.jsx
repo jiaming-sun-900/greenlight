@@ -19,7 +19,7 @@ export default function ThemeToggle({ isDark, onToggle }) {
       onClick={onToggle}
       aria-label={label}
       title={label}
-      className="toggle-track toggle-glass-hover focus-ring group flex h-[46px] w-[46px] shrink-0 items-center justify-center rounded-full border-2 border-border text-ink transition-all duration-200 active:scale-95"
+      className="focus-ring group flex h-[46px] w-[46px] shrink-0 items-center justify-center text-text opacity-65 transition-opacity duration-200 hover:opacity-100"
     >
       <span aria-hidden className="relative block h-6 w-6">
         <span
